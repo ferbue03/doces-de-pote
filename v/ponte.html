@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>ponte</title><p id=s>carregando...</p>
+<script>
+// Abre via window.open a partir do Gerenciador de Anúncios: busca o vídeo daqui e manda o Blob por postMessage para a aba que abriu.
+(async()=>{const f=new URLSearchParams(location.search).get('f')||'doces-narrado.mp4';
+const b=await (await fetch(f)).blob();document.getElementById('s').textContent='enviando '+b.size;
+if(window.opener){window.opener.postMessage({ponte:true,name:f,blob:b},'*');document.getElementById('s').textContent='enviado '+b.size}})();
+</script>
